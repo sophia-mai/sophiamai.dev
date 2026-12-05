@@ -20,7 +20,7 @@ export default function PhotoGallery() {
   return <>
     <div className={styles.grid}>{photos.map((item, index) => <button key={item.id} className={styles.tile} onClick={event => open(index, event.currentTarget)} aria-label={`View photograph ${index + 1}: ${item.alt}`}>
       <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 640px) 100vw, (max-width: 1400px) 50vw, 700px" priority={index < 2} />
-      <span className={styles.overlay}><span>{String(index + 1).padStart(2, '0')} / 10</span><span>View photograph ↗</span></span>
+      <span className={styles.overlay}><span>{String(index + 1).padStart(2, '0')} / {photos.length}</span><span>View photograph ↗</span></span>
     </button>)}</div>
     <dialog ref={dialog} className={styles.viewer} aria-label="Photograph viewer" onClose={() => trigger.current?.focus({ preventScroll: true })} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }} onKeyDown={event => {
       if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
