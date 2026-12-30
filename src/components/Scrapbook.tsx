@@ -1,6 +1,6 @@
 'use client';
 import Image from "next/image";
-import Link from "next/link";
+import SiteHeader from "./SiteHeader";
 import {useRef,useState} from 'react';
 import {personal,doodles,photos,collected,projects,discovery,type ArchiveItem} from '@/data/archive';
 import ArchiveObject,{ObjectFace} from './ArchiveObject';
@@ -15,7 +15,7 @@ export default function Scrapbook(){
   function inspect(item:ArchiveItem,element:HTMLElement){trigger.current=element;setSelected(item);dialog.current?.showModal();}
   function close(){dialog.current?.close();setSelected(null);trigger.current?.focus({preventScroll:true});}
   const objects=(items:ArchiveItem[])=>items.map(item=><ArchiveObject key={item.id} item={item} inspect={inspect}/>);
-  return <><a className="skip-link" href="#about">Skip to about</a><header><a className="wordmark" href="#top">sophia mai <span>✳</span></a><nav aria-label="Main navigation"><a href="#about">about</a><a href="#made">things I’ve made</a><a href="#photos">life in pictures</a><Link href="/dis-photo-drop">photography</Link><a href="#contact">contact</a></nav></header>
+  return <><a className="skip-link" href="#about">Skip to about</a><SiteHeader home />
     <main id="top"><section className="scene opening" aria-label="Welcome to Sophia’s collection"><div className="intro"><span className="eyebrow">A LITTLE COLLECTION OF THE</span><h1>bits &amp; pieces<span className="title-star">✳</span><span className="title-subline">of my life</span></h1><p>welcome to my little corner of the internet.<br/>I’m Sophia.</p><a className="intro-about" href="#about">learn more about me ↗</a><span className="handwriting intro-note">some things from my little world</span></div>{objects(personal)}<ScrapbookElements scene="opening"/><Clover/><span className="margin-mark">01 / the everyday</span><span className="scroll-note">there’s more down here<span className="scroll-paper-arrow" aria-hidden="true"><Image src="/assets/elements/paper-down-arrows.png" alt="" width={1350} height={1688} sizes="270px"/></span></span></section>
     <section className="scene doodle-scene" aria-labelledby="doodle-heading"><div className="section-label"><h2 id="doodle-heading">wandering lines</h2><p>letting the drawings be seen and keep each other company c:</p></div>{objects(doodles)}<ScrapbookElements scene="doodles"/><span className="margin-mark">02 / little inhabitants</span></section>
     <section id="photos" className="scene photo-scene" aria-labelledby="photo-heading"><div className="section-label"><span className="eyebrow">THROUGH MY LENS (& CAMERA ROLL)</span><h2 id="photo-heading">wish you were here</h2></div>{objects(photos)}<ScrapbookElements scene="photos"/><JumpingSophia/><span className="handwriting photo-note">people, places,<br/>and the occasional goat.</span><span className="margin-mark">03 / collected moments</span></section>

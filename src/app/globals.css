@@ -66,3 +66,7 @@
 .inspect-dialog .back-writing{position:static;width:auto;max-height:none;text-align:left;overflow:visible}
 
 .doodle-scene .catalog-label{display:none}
+
+header{position:sticky;top:0;z-index:50;background:var(--paper)}
+html{scroll-padding-top:115px}
+@media(max-width:760px){html{scroll-padding-top:145px}}
