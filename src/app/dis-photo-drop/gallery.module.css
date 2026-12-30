@@ -9,3 +9,5 @@
 @media(prefers-reduced-motion:reduce){.overlay{transition:none}.viewerImage img{animation:none!important}}
 
 .viewerActions .likeButton{display:inline-flex;align-items:center;justify-content:center}.viewerActions .likeButton[aria-pressed="true"]{color:var(--red);border-color:var(--red)}
+
+.likeControl{position:relative}.viewerActions .likeButton{width:auto;min-width:64px;gap:7px;padding:0 12px;font-family:inherit;font-size:13px;font-variant-numeric:tabular-nums}.likeButton:disabled{opacity:.55;cursor:default}.likeMessage{position:absolute;right:0;top:calc(100% + 8px);width:220px;font-size:12px;color:var(--red);text-align:right;z-index:1}

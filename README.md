@@ -54,3 +54,7 @@ The 39 supplied Elements ZIP assets live in `public/assets/elements/` with descr
 ## Paper reverses
 
 Front content alone sets the archive object's size; its reverse is positioned inside the same bounds. Transparent cutouts can set `paperMask: true` in their data record to use the source image's alpha outline as a mirrored paper reverse. Sunny and Clover's queen cutout use this. White-background assets keep rectangular reverses until a transparent outline is supplied. Notes use the same cut-edge shape on both faces. The full mobile inspection note remains unmasked for readability. The two framed bird photographs were removed from the displayed collection; their original files remain available.
+
+## Shared photo likes
+
+The photo-drop viewer stores shared per-photo likes in the same Upstash Redis database as the visitor counter, using the existing server-only credentials. A random browser ID deduplicates likes; requests explicitly like or unlike so retries do not increase totals. Counts refresh every 30 seconds while the viewer is open and the page is visible. Production, preview, and development use separate keys. Earlier browser-only favorites are not imported. Clearing browser storage or using another device can count as another visitor; this is not authenticated or bot-proof voting. Missing credentials or a service failure shows an unavailable state rather than a fabricated count.
