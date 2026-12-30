@@ -26,9 +26,9 @@ export default function PhotoGallery() {
       if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
     }}>
-      <div className={styles.viewerBar}><span>Sophia Mai <span className={styles.viewerSubtitle}>/ Photo drop</span></span><div><button onClick={() => move(-1)} aria-label="Previous photograph">←</button><span aria-live="polite">{selected + 1} / {photos.length}</span><button onClick={() => move(1)} aria-label="Next photograph">→</button><button autoFocus onClick={() => dialog.current?.close()} aria-label="Close photograph viewer">✕</button></div></div>
+      <div className={styles.viewerBar}><span>Sophia Mai <span className={styles.viewerSubtitle}>/ Photo drop</span></span><div className={styles.viewerActions}><a href={photo.src} download={`${photo.id}.jpg`} aria-label="Download photograph" title="Download photograph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><button autoFocus onClick={() => dialog.current?.close()} aria-label="Close photograph viewer">✕</button></div></div>
       <div className={styles.viewerImage}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="100vw" /></div>
-      <div className={styles.viewerCaption}><a href={photo.src} download={`${photo.id}.jpg`}>Download photograph ↓</a></div>
+      <div className={styles.viewerCaption}><nav className={styles.viewerNavigation} aria-label="Photo navigation"><button onClick={() => move(-1)} aria-label="Previous photograph">←</button><span aria-live="polite">{selected + 1} / {photos.length}</span><button onClick={() => move(1)} aria-label="Next photograph">→</button></nav></div>
     </dialog>
   </>;
 }
