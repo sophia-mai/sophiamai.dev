@@ -28,7 +28,7 @@ export default function PhotoGallery() {
     }}>
       <div className={styles.viewerBar}><span>Sophia Mai <span className={styles.viewerSubtitle}>/ Photo drop</span></span><div><button onClick={() => move(-1)} aria-label="Previous photograph">←</button><span aria-live="polite">{selected + 1} / {photos.length}</span><button onClick={() => move(1)} aria-label="Next photograph">→</button><button autoFocus onClick={() => dialog.current?.close()} aria-label="Close photograph viewer">✕</button></div></div>
       <div className={styles.viewerImage}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="100vw" /></div>
-      <div className={styles.viewerCaption}><p>{photo.alt}</p><a href={photo.src} download={`${photo.id}.jpg`}>Download photograph ↓</a></div>
+      <div className={styles.viewerCaption}><a href={photo.src} download={`${photo.id}.jpg`}>Download photograph ↓</a></div>
     </dialog>
   </>;
 }
