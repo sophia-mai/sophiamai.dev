@@ -5,6 +5,7 @@ import type { ArchiveItem } from '@/data/archive';
 import usePaperDrag,{isTouchLayout} from './usePaperDrag';
 
 export function ObjectFace({item, back = false}: {item: ArchiveItem; back?: boolean}) {
+  if (back && item.backNote) return <div className="object-back"><div className="back-writing"><p>{item.backNote}</p></div></div>;
   if (back) return <div className="object-back"><div className="back-writing">{item.type !== 'photo' && item.type !== 'cutout' && <span className="catalog-label">FROM THE COLLECTION / {item.type}</span>}<h3>{item.title}</h3>{item.date && <p>{item.date}</p>}{item.context && <small>{item.context}</small>}<p>{item.description}</p><span className="back-mark">s.m. ♡</span></div></div>;
   return <div className={`object-front ${item.type} ${item.crop || ''}`}>
     {item.image ? <><div className="image-window"><Image src={item.image} alt={item.alt || item.title} width={1000} height={750} sizes="(max-width: 760px) 85vw, 500px" loading={item.id==='spring'?'eager':'lazy'} draggable={false}/></div>{item.type === 'photo' && <span className="photo-caption">{item.frontCaption || item.title}</span>}</> : <div className="note-text">{item.frontText}</div>}
